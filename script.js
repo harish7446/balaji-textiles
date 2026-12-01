@@ -16,6 +16,7 @@ let activeFilter = "All";
 let searchTerm = "";
 let cart = [];
 let wishlist = [];
+let couponApplied = false;
 const money = value => "₹" + value.toLocaleString("en-IN");
 const $ = id => document.getElementById(id);
 
@@ -123,10 +124,56 @@ $("menu-toggle").addEventListener("click",() => {
   $("menu-toggle").setAttribute("aria-expanded",String(open));
 });
 document.querySelectorAll(".main-nav a").forEach(link => link.addEventListener("click",() => { $("main-nav").classList.remove("open"); $("menu-toggle").setAttribute("aria-expanded","false"); }));
+function getCartSubtotal() {
+  return cart.reduce((sum,p) => sum + p.price*p.quantity,0);
+}
+function getCouponRate(subtotal) {
+  if (subtotal >= 4000) return 35;
+  if (subtotal >= 2000) return 33;
+  if (subtotal >= 999) return 32;
+  return 30;
+}
+function updateCouponSummary() {
+  const subtotal = getCartSubtotal();
+  const rate = couponApplied ? getCouponRate(subtotal) : 0;
+  const discount = Math.round(subtotal * rate / 100);
+  $("checkout-subtotal").textContent = money(subtotal);
+  $("coupon-discount-row").hidden = !couponApplied;
+  $("coupon-discount-label").textContent = "FIRST100 discount (" + rate + "%)";
+  $("coupon-discount").textContent = "−" + money(discount);
+  $("checkout-final-total").textContent = money(subtotal - discount);
+  if (couponApplied) {
+    $("coupon-message").textContent = "FIRST100 applied! You save " + rate + "% (" + money(discount) + ") on this order.";
+    $("coupon-message").classList.add("coupon-success");
+  } else {
+    $("coupon-message").textContent = "FIRST100 · Get 30%–35% off based on your order value.";
+    $("coupon-message").classList.remove("coupon-success");
+  }
+}
+$("apply-coupon").addEventListener("click",() => {
+  const code = $("coupon-code").value.trim().toUpperCase();
+  if (code !== "FIRST100") {
+    couponApplied = false;
+    updateCouponSummary();
+    $("coupon-message").textContent = "Invalid coupon. Enter FIRST100 to apply the offer.";
+    $("coupon-message").classList.remove("coupon-success");
+    toast("Please enter a valid coupon code");
+    return;
+  }
+  couponApplied = true;
+  updateCouponSummary();
+  toast("FIRST100 coupon applied");
+});
+$("coupon-code").addEventListener("input",() => {
+  if (couponApplied) {
+    couponApplied = false;
+    updateCouponSummary();
+  }
+});
 function openCheckout() {
   if (!cart.length) { toast("Your bag is empty"); return; }
   closePanels();
-  $("checkout-subtotal").textContent = money(cart.reduce((sum,p)=>sum+p.price*p.quantity,0));
+  updateCouponSummary();
   $("checkout-result").hidden = true;
   $("checkout-form").hidden = false;
   $("checkout-modal").hidden = false;
@@ -148,8 +195,11 @@ $("checkout-form").addEventListener("submit",event => {
     address: data.get("address"), city: data.get("city"), state: data.get("state")
   };
   const lines = cart.map(p => p.name + " (" + (p.variant || "Standard") + ") × " + p.quantity).join("\\n");
-  const total = money(cart.reduce((sum,p)=>sum+p.price*p.quantity,0));
-  $("payment-order-summary").textContent = "Delivery for " + details.name + " · " + details.phone + "\\n" + details.address + ", " + details.city + ", " + details.state + " - " + details.pincode + "\\n\\nItems: " + lines + "\\nProduct subtotal: " + total + "\\nShipping: To be confirmed by the shop.";
+  const subtotal = getCartSubtotal();
+  const rate = couponApplied ? getCouponRate(subtotal) : 0;
+  const discount = Math.round(subtotal * rate / 100);
+  const total = money(subtotal - discount);
+  $("payment-order-summary").textContent = "Delivery for " + details.name + " · " + details.phone + "\\n" + details.address + ", " + details.city + ", " + details.state + " - " + details.pincode + "\\n\\nItems: " + lines + "\\nProduct subtotal: " + money(subtotal) + (couponApplied ? "\\nFIRST100 discount (" + rate + "%): -" + money(discount) : "") + "\\nAmount after discount: " + total + "\\nShipping: To be confirmed by the shop.";
   $("checkout-form").hidden = true;
   $("payment-step").hidden = false;
   $("checkout-heading").querySelector("h2").textContent = "Payment preview";
