@@ -77,7 +77,19 @@
       <label class="payment-choice"><input type="radio" name="payment" value="Card (preview)"> Debit / Credit card</label>
       <label class="payment-choice"><input type="radio" name="payment" value="Cash on delivery (preview)"> Cash on delivery</label>
       <div class="checkout-total"><span>Product subtotal</span><strong id="checkout-subtotal">₹0</strong></div><small>Shipping fee and final total cannot be calculated until the shop confirms its delivery policy.</small>
-    </div><button class="primary-button" type="submit">REVIEW DEMO ORDER</button><p class="checkout-disclaimer">DEMO ONLY · No payment, booking, order or delivery request will be submitted.</p></form>
+    </div><button class="primary-button" type="submit">CONTINUE TO PAYMENT</button><p class="checkout-disclaimer">DEMO ONLY · Your details stay in this browser preview and are not sent to the shop.</p></form>
+    <section id="payment-step" class="payment-step" hidden>
+      <p class="kicker">STEP 2 OF 2</p><h3>Choose how to pay</h3>
+      <p class="payment-unavailable">Payment gateway is not connected yet. These are preview options only; no payment can be made.</p>
+      <div class="payment-step-options">
+        <label><input type="radio" name="preview-payment" value="UPI" checked> UPI</label>
+        <label><input type="radio" name="preview-payment" value="Debit / Credit card"> Debit / Credit card</label>
+        <label><input type="radio" name="preview-payment" value="Cash on delivery"> Cash on delivery</label>
+      </div>
+      <div id="payment-order-summary" class="checkout-result"></div>
+      <button class="primary-button" type="button" disabled>PAYMENT NOT ENABLED</button>
+      <button class="back-to-details" id="back-to-details" type="button">← EDIT DELIVERY DETAILS</button>
+    </section>
     <div id="checkout-result" class="checkout-result" hidden></div>
   </section>
   <nav class="mobile-dock" aria-label="Quick navigation"><a class="dock-link" href="#"><span>⌂</span><small>HOME</small></a><a class="dock-link" href="#new-arrivals"><span>▦</span><small>SHOP</small></a><button class="dock-link" id="dock-wishlist"><span>♡</span><small>SAVED</small></button><button class="dock-link" id="dock-bag"><span>▢<i id="dock-bag-count">0</i></span><small>BAG</small></button></nav>
