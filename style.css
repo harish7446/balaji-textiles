@@ -175,3 +175,39 @@ body{background-color:#fff8f4;background-image:linear-gradient(90deg,rgba(255,77
 .checkout-summary,.payment-step{background:#fff0e9;border-color:#e7a28c}
 .payment-step-options label{border-color:#e7a28c;background:#fffaf7}
 @media(max-width:600px){.site-header{background:linear-gradient(110deg,#fff7f1,#fff2fb)}}
+
+
+/* FINAL PALETTE OVERRIDE — restore original orange / pink / purple gradient */
+:root{--ink:#191916!important;--paper:#fff5f1!important;--line:#ead8d5!important;--accent:#ff4d24!important;--gradient:linear-gradient(115deg,#ff4d24 0%,#ff7a18 48%,#d92cff 100%)!important}
+body{background-color:#fff8f5!important;background-image:linear-gradient(90deg,rgba(255,77,36,.035) 1px,transparent 1px),linear-gradient(rgba(217,44,255,.035) 1px,transparent 1px)!important}
+.announcement{background:linear-gradient(115deg,#ff4d24,#ff7a18 48%,#d92cff)!important;border-bottom-color:#7137a0!important}
+.site-header,.mobile-dock{background:linear-gradient(110deg,#fff7f1,#fff 55%,#fff2fb)!important;border-color:#d94a42!important}
+.wordmark{color:#27201f!important;text-shadow:2px 2px #ffd3bd!important}
+.wordmark span{color:#a33b6b!important}
+.main-nav a,.icon-button,.bag-button,.dock-link{color:#30201f!important}
+.bag-button{border-bottom-color:#ff4d24!important}
+.hero{background-color:#251b24!important;border-bottom-color:#d92cff!important}
+.hero-shade{background:linear-gradient(90deg,rgba(25,15,22,.82),rgba(25,15,22,.12)),linear-gradient(115deg,rgba(255,77,36,.24),rgba(217,44,255,.2))!important}
+.hero h1 em,.brand-banner h2 em,.newsletter h2 em{color:#ff9b69!important}
+.kicker{color:#f04c2b!important}
+.light-cta,.add-button,.primary-button{background:linear-gradient(115deg,#ff4d24,#ff7a18 48%,#d92cff)!important;color:#fff!important;border-color:#7137a0!important}
+.intro,.newsletter{background:#fff8f4!important}
+.intro h2,.section-title h2,.policy-section h2{color:#30201f!important}
+.category-card{outline-color:#d94a42!important;box-shadow:6px 6px 0 #d8a2c0!important}
+.shop-section{background:#fff0e9!important;border-top-color:#ff7a18!important;border-bottom-color:#d92cff!important}
+.chip{color:#8b382c!important;border-color:#e58b74!important;box-shadow:3px 3px 0 #edc3b8!important}
+.chip.active,.chip:hover{background:linear-gradient(115deg,#ff4d24,#ff7a18 48%,#d92cff)!important;color:#fff!important}
+.product-card{background:#fffaf7!important;border-color:#e7b5a7!important;box-shadow:4px 4px 0 #d9b1cb!important}
+.product-tag{background:#ffcfad!important;border-color:#d85c36!important;color:#51251c!important}
+.product-category{color:#b44a35!important}
+.product-name,.product-price{color:#392321!important}
+.brand-banner{background:linear-gradient(115deg,#211b1b,#38202d 58%,#541b55)!important;border-top-color:#ff7a18!important;border-bottom-color:#d92cff!important}
+.service-strip article,.policy-note,.checkout-summary,.payment-step{background:#fff0e9!important;border-color:#e7a28c!important;box-shadow:4px 4px 0 #d9b1cb!important}
+.service-strip article strong{color:#8e392e!important}
+.payment-pills span{background:#fff0e9!important;border-color:#e7a28c!important}
+.site-footer{background:#fff0e9!important;border-top:8px solid #ff7a18!important}
+.site-footer a[href*="instagram"],.footer-links a{color:#d94a42!important}
+.side-panel,.product-detail,.checkout-modal{border-color:#d94a42!important}
+.toast{background:linear-gradient(115deg,#ff4d24,#ff7a18 48%,#d92cff)!important;border-color:#7137a0!important}
+.dock-link i{background:linear-gradient(115deg,#ff4d24,#ff7a18 48%,#d92cff)!important}
+.payment-step-options label{background:#fffaf7!important;border-color:#e7a28c!important}
