@@ -1,0 +1,95 @@
+const products = [
+  {id:1,name:"Relaxed Cotton Shirt",category:"Men",price:799,tag:"NEW",image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80"},
+  {id:2,name:"Everyday Essential Tee",category:"Men",price:499,tag:"BESTSELLER",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"},
+  {id:3,name:"Classic Denim",category:"Men",price:999,tag:"",image:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80"},
+  {id:4,name:"Modern Casual Look",category:"Men",price:899,tag:"NEW",image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80"},
+  {id:5,name:"Floral Day Dress",category:"Women",price:1099,tag:"NEW",image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80"},
+  {id:6,name:"Weekend Style",category:"Women",price:899,tag:"",image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80"},
+  {id:7,name:"Little Explorer Outfit",category:"Kids",price:599,tag:"",image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80"},
+  {id:8,name:"Soft Home Cushion",category:"Home",price:399,tag:"",image:"https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=700&q=80"}
+];
+let activeFilter = "All";
+let searchTerm = "";
+let cart = [];
+let wishlist = [];
+const money = value => "₹" + value.toLocaleString("en-IN");
+const $ = id => document.getElementById(id);
+
+function renderProducts() {
+  let visible = products.filter(p => (activeFilter === "All" || p.category === activeFilter) && (p.name + " " + p.category).toLowerCase().includes(searchTerm.toLowerCase()));
+  const sort = $("sort-select").value;
+  if (sort === "low") visible.sort((a,b) => a.price-b.price);
+  if (sort === "high") visible.sort((a,b) => b.price-a.price);
+  $("results-note").textContent = searchTerm ? visible.length + " matching sample products" : "Showing " + visible.length + " sample products for preview";
+  $("product-grid").innerHTML = visible.length ? visible.map(p => `
+    <article class="product-card">
+      <div class="product-image-wrap">
+        <img class="product-image" src="${p.image}" alt="${p.name}" loading="lazy">
+        ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
+        <button class="wish-button ${wishlist.includes(p.id) ? "saved" : ""}" onclick="toggleWishlist(${p.id})" aria-label="Add ${p.name} to wishlist">${wishlist.includes(p.id) ? "♥" : "♡"}</button>
+      </div>
+      <div class="product-info"><span class="product-category">${p.category.toUpperCase()}</span><h3 class="product-name">${p.name}</h3><span class="product-price">${money(p.price)}</span><button class="add-button" onclick="addToBag(${p.id})">ADD TO BAG +</button></div>
+    </article>`).join("") : '<div class="empty-state">No products found. Try another search or category.</div>';
+}
+function addToBag(id) {
+  const product = products.find(p => p.id === id);
+  const item = cart.find(p => p.id === id);
+  if (item) item.quantity += 1; else cart.push({...product,quantity:1});
+  renderBag(); toast(product.name + " added to your bag");
+}
+function removeFromBag(id) { cart = cart.filter(p => p.id !== id); renderBag(); }
+function renderBag() {
+  const count = cart.reduce((sum,p) => sum+p.quantity,0);
+  $("bag-count").textContent = count;
+  $("panel-count").textContent = "(" + count + ")";
+  $("bag-items").innerHTML = cart.length ? cart.map(p => `<div class="bag-row"><img src="${p.image}" alt=""><div><strong>${p.name}</strong><small>${money(p.price)} × ${p.quantity}</small><button onclick="removeFromBag(${p.id})">REMOVE</button></div><strong>${money(p.price*p.quantity)}</strong></div>`).join("") : '<div class="empty-state">Your bag is waiting for something good.</div>';
+  $("bag-total").textContent = money(cart.reduce((sum,p) => sum+p.price*p.quantity,0));
+}
+function toggleWishlist(id) {
+  wishlist = wishlist.includes(id) ? wishlist.filter(x => x !== id) : [...wishlist,id];
+  renderProducts(); renderWishlist();
+}
+function renderWishlist() {
+  $("wishlist-items").innerHTML = wishlist.length ? wishlist.map(id => { const p=products.find(x=>x.id===id); return `<div class="bag-row"><img src="${p.image}" alt=""><div><strong>${p.name}</strong><small>${money(p.price)}</small><button onclick="addToBag(${p.id})">ADD TO BAG</button></div><button onclick="toggleWishlist(${p.id})">REMOVE</button></div>`; }).join("") : '<div class="empty-state">Your wishlist is empty.</div>';
+}
+function openPanel(id) {
+  closePanels();
+  $("overlay").hidden = false;
+  $(id).classList.add("open");
+  $(id).setAttribute("aria-hidden","false");
+}
+function closePanels() {
+  ["bag-panel","wishlist-panel"].forEach(id => { $(id).classList.remove("open"); $(id).setAttribute("aria-hidden","true"); });
+  $("overlay").hidden = true;
+}
+let toastTimer;
+function toast(message) {
+  $("toast").textContent = message;
+  $("toast").classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => $("toast").classList.remove("show"),2200);
+}
+$("filter-chips").addEventListener("click",event => {
+  const button = event.target.closest("[data-filter]");
+  if (!button) return;
+  activeFilter = button.dataset.filter;
+  document.querySelectorAll(".chip").forEach(chip => chip.classList.toggle("active",chip===button));
+  renderProducts();
+});
+$("sort-select").addEventListener("change",renderProducts);
+$("search-toggle").addEventListener("click",() => { $("search-wrap").hidden = !$("search-wrap").hidden; if (!$("search-wrap").hidden) $("search-input").focus(); });
+$("search-input").addEventListener("input",event => { searchTerm=event.target.value; renderProducts(); $("new-arrivals").scrollIntoView({behavior:"smooth",block:"start"}); });
+$("search-clear").addEventListener("click",() => { $("search-input").value=""; searchTerm=""; renderProducts(); });
+$("bag-toggle").addEventListener("click",() => openPanel("bag-panel"));
+$("wishlist-toggle").addEventListener("click",() => { renderWishlist(); openPanel("wishlist-panel"); });
+$("overlay").addEventListener("click",closePanels);
+document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click",closePanels));
+$("menu-toggle").addEventListener("click",() => {
+  const open = $("main-nav").classList.toggle("open");
+  $("menu-toggle").setAttribute("aria-expanded",String(open));
+});
+document.querySelectorAll(".main-nav a").forEach(link => link.addEventListener("click",() => { $("main-nav").classList.remove("open"); $("menu-toggle").setAttribute("aria-expanded","false"); }));
+$("checkout-button").addEventListener("click",() => toast("Checkout is a preview only — no payment is taken."));
+renderProducts();
+renderBag();
+renderWishlist();
