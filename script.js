@@ -141,12 +141,25 @@ $("checkout-close").addEventListener("click",closeCheckout);
 $("checkout-form").addEventListener("submit",event => {
   event.preventDefault();
   if (!cart.length) { toast("Your bag is empty"); closeCheckout(); return; }
+  if (!event.currentTarget.reportValidity()) return;
   const data = new FormData(event.currentTarget);
-  const lines = cart.map(p => p.name + " (" + (p.variant || "Standard") + ") × " + p.quantity).join("\n");
+  const details = {
+    name: data.get("name"), phone: data.get("phone"), pincode: data.get("pincode"),
+    address: data.get("address"), city: data.get("city"), state: data.get("state")
+  };
+  const lines = cart.map(p => p.name + " (" + (p.variant || "Standard") + ") × " + p.quantity).join("\\n");
   const total = money(cart.reduce((sum,p)=>sum+p.price*p.quantity,0));
-  $("checkout-result").textContent = "DEMO PREVIEW ONLY — NO ORDER PLACED\nThank you, " + data.get("name") + ".\nItems: " + lines + "\nProduct subtotal: " + total + "\nDelivery fee: Pending shop policy\nPreferred payment: " + data.get("payment") + "\nThe shop has not received your details. No payment was taken.";
-  $("checkout-result").hidden = false;
+  $("payment-order-summary").textContent = "Delivery for " + details.name + " · " + details.phone + "\\n" + details.address + ", " + details.city + ", " + details.state + " - " + details.pincode + "\\n\\nItems: " + lines + "\\nProduct subtotal: " + total + "\\nShipping: To be confirmed by the shop.";
   $("checkout-form").hidden = true;
+  $("payment-step").hidden = false;
+  $("checkout-heading").querySelector("h2").textContent = "Payment preview";
+  $("checkout-heading").querySelector("p:last-child").textContent = "Review your delivery details and preferred payment method. No payment will be processed.";
+});
+$("back-to-details").addEventListener("click",() => {
+  $("payment-step").hidden = true;
+  $("checkout-form").hidden = false;
+  $("checkout-heading").querySelector("h2").textContent = "Checkout preview";
+  $("checkout-heading").querySelector("p:last-child").textContent = "Enter delivery details to preview your order. Nothing will be charged or sent to the shop.";
 });
 
 renderProducts();
