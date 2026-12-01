@@ -141,6 +141,8 @@ function updateCouponSummary() {
   $("coupon-discount-row").hidden = !couponApplied;
   $("coupon-discount-label").textContent = "FIRST100 discount (" + rate + "%)";
   $("coupon-discount").textContent = "−" + money(discount);
+  $("shipping-coupon-row").hidden = !couponApplied;
+  $("shipping-coupon-discount").textContent = couponApplied ? "50% off · amount pending" : "—";
   $("checkout-final-total").textContent = money(subtotal - discount);
   if (couponApplied) {
     $("coupon-message").textContent = "FIRST100 applied! You save " + rate + "% (" + money(discount) + ") on this order.";
