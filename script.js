@@ -40,7 +40,8 @@ function addToBag(id) {
 function removeFromBag(id) { cart = cart.filter(p => p.id !== id); renderBag(); }
 function renderBag() {
   const count = cart.reduce((sum,p) => sum+p.quantity,0);
-  $("bag-count").textContent = count;\n  if ($("dock-bag-count")) $("dock-bag-count").textContent = count;
+  $("bag-count").textContent = count;
+  if ($("dock-bag-count")) $("dock-bag-count").textContent = count;
   $("panel-count").textContent = "(" + count + ")";
   $("bag-items").innerHTML = cart.length ? cart.map(p => `<div class="bag-row"><img src="${p.image}" alt=""><div><strong>${p.name}</strong><small>${money(p.price)} × ${p.quantity}</small><button onclick="removeFromBag(${p.id})">REMOVE</button></div><strong>${money(p.price*p.quantity)}</strong></div>`).join("") : '<div class="empty-state">Your bag is waiting for something good.</div>';
   $("bag-total").textContent = money(cart.reduce((sum,p) => sum+p.price*p.quantity,0));
@@ -81,7 +82,9 @@ $("search-toggle").addEventListener("click",() => { $("search-wrap").hidden = !$
 $("search-input").addEventListener("input",event => { searchTerm=event.target.value; renderProducts(); $("new-arrivals").scrollIntoView({behavior:"smooth",block:"start"}); });
 $("search-clear").addEventListener("click",() => { $("search-input").value=""; searchTerm=""; renderProducts(); });
 $("bag-toggle").addEventListener("click",() => openPanel("bag-panel"));
-$("wishlist-toggle").addEventListener("click",() => { renderWishlist(); openPanel("wishlist-panel"); });\nif ($("dock-bag")) $("dock-bag").addEventListener("click",() => openPanel("bag-panel"));\nif ($("dock-wishlist")) $("dock-wishlist").addEventListener("click",() => { renderWishlist(); openPanel("wishlist-panel"); });
+$("wishlist-toggle").addEventListener("click",() => { renderWishlist(); openPanel("wishlist-panel"); });
+if ($("dock-bag")) $("dock-bag").addEventListener("click",() => openPanel("bag-panel"));
+if ($("dock-wishlist")) $("dock-wishlist").addEventListener("click",() => { renderWishlist(); openPanel("wishlist-panel"); });
 $("overlay").addEventListener("click",closePanels);
 document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click",closePanels));
 $("menu-toggle").addEventListener("click",() => {
