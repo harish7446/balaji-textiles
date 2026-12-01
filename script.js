@@ -32,8 +32,31 @@ function renderProducts() {
         ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
         <button class="wish-button ${wishlist.includes(p.id) ? "saved" : ""}" onclick="toggleWishlist(${p.id})" aria-label="Add ${p.name} to wishlist">${wishlist.includes(p.id) ? "♥" : "♡"}</button>
       </div>
-      <div class="product-info"><span class="product-category">${p.category.toUpperCase()}</span><h3 class="product-name">${p.name}</h3><span class="product-price">${money(p.price)}</span><button class="add-button" onclick="addToBag(${p.id})">ADD TO BAG +</button></div>
+      <div class="product-info"><span class="product-category">${p.category.toUpperCase()}</span><h3 class="product-name">${p.name}</h3><span class="product-price">${money(p.price)}</span><button class="add-button" onclick="openProduct(${p.id})">VIEW DETAILS</button></div>
     </article>`).join("") : '<div class="empty-state">No products found. Try another search or category.</div>';
+}
+function openProduct(id) {
+  const p = products.find(item => item.id === id);
+  if (!p) return;
+  $("product-detail-content").innerHTML = `
+    <img class="detail-image" src="${p.image}" alt="${p.name}">
+    <div class="detail-copy">
+      <p class="kicker">${(p.subcategory || p.category).toUpperCase()}</p>
+      <h2>${p.name}</h2>
+      <strong class="detail-price">${money(p.price)}</strong>
+      <p class="detail-description">A sample product listing for Balaji Textile's. Confirm the actual fabric, colour, measurements and availability with the shop before publishing.</p>
+      <label class="detail-label" for="detail-choice">${p.subcategory ? "Choose style" : "Choose option"}</label>
+      <select id="detail-choice" class="detail-select">
+        ${p.subcategory ? '<option>Classic</option><option>Printed</option><option>Border design</option>' : '<option>Standard</option><option>Option 2</option><option>Option 3</option>'}
+      </select>
+      <button class="primary-button" onclick="addToBag(${p.id});closeProduct()">ADD TO BAG</button>
+    </div>`;
+  $("overlay").hidden = false;
+  $("product-detail").hidden = false;
+}
+function closeProduct() {
+  $("product-detail").hidden = true;
+  if (!$("bag-panel").classList.contains("open") && !$("wishlist-panel").classList.contains("open")) $("overlay").hidden = true;
 }
 function addToBag(id) {
   const product = products.find(p => p.id === id);
@@ -89,7 +112,8 @@ $("bag-toggle").addEventListener("click",() => openPanel("bag-panel"));
 $("wishlist-toggle").addEventListener("click",() => { renderWishlist(); openPanel("wishlist-panel"); });
 if ($("dock-bag")) $("dock-bag").addEventListener("click",() => openPanel("bag-panel"));
 if ($("dock-wishlist")) $("dock-wishlist").addEventListener("click",() => { renderWishlist(); openPanel("wishlist-panel"); });
-$("overlay").addEventListener("click",closePanels);
+$("overlay").addEventListener("click",() => { closePanels(); closeProduct(); });
+$("product-detail-close").addEventListener("click",closeProduct);
 document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click",closePanels));
 $("menu-toggle").addEventListener("click",() => {
   const open = $("main-nav").classList.toggle("open");
