@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261201-6">
+  <link rel="stylesheet" href="style.css?v=20261201-7">
 </head>
 <body>
   <div class="announcement">A LITTLE MORE STYLE, EVERY DAY <span>✦</span> FREE SHIPPING ON THIS DEMO</div>
@@ -46,15 +46,42 @@
       <div class="product-grid" id="product-grid" aria-live="polite"></div>
     </section>
     <section class="brand-banner"><div><p class="kicker light">THE BALAJI PROMISE</p><h2>Comfort first.<br><em>Style always.</em></h2><p>Thoughtful everyday picks for the whole family.</p></div><a class="light-cta" href="#new-arrivals">EXPLORE THE COLLECTION <span>↗</span></a></section>
+    <section class="service-strip section-pad">
+      <article><span>01</span><strong>Easy shopping</strong><small>Browse collections from your phone</small></article>
+      <article><span>02</span><strong>Delivery support</strong><small>Shipping details confirmed by the store</small></article>
+      <article><span>03</span><strong>Secure payments</strong><small>Payment gateway setup planned for launch</small></article>
+    </section>
+    <section class="policy-section section-pad" id="shipping"><div><p class="kicker">DELIVERY INFORMATION</p><h2>Shipping & delivery</h2><p>We are preparing online delivery for Balaji Textile's. Delivery locations, shipping charges, dispatch times and tracking will be confirmed by the shop before launch. This preview does not create a shipment.</p></div><div class="policy-note"><strong>Before launch</strong><p>The shop owner must confirm serviceable PIN codes, courier partner, shipping fee, delivery estimates and return pickup rules.</p></div></section>
+    <section class="policy-section payment-policy section-pad" id="payments"><div><p class="kicker">PAYMENT INFORMATION</p><h2>Pay your way</h2><p>UPI, debit/credit cards and cash on delivery can be considered for the final store. Payment options will only be activated after a payment provider is connected and verified.</p></div><div class="payment-pills"><span>UPI</span><span>Cards</span><span>Cash on delivery</span></div></section>
+    <section class="policy-section section-pad" id="returns"><div><p class="kicker">SHOP WITH CLARITY</p><h2>Returns & support</h2><p>Return eligibility, exchange window, refund timing and customer support contact are not set yet. The shop owner must approve these terms before customers can place real orders.</p></div><div class="policy-note"><strong>Clear policies matter</strong><p>We will publish the exact approved policy here before accepting payment.</p></div></section>
     <section class="newsletter section-pad"><p class="kicker">STAY IN THE LOOP</p><h2>Good things look<br><em>good on you.</em></h2><p>More collections and store updates coming soon.</p></section>
   </main>
-  <footer class="site-footer"><a class="wordmark footer-mark" href="#">BALAJI<span> TEXTILE'S</span></a><p>Everyday fashion for everyone.</p><p><a href="https://www.instagram.com/_balaji_textiles_/" target="_blank" rel="noopener noreferrer">FOLLOW US ON INSTAGRAM ↗</a></p><small>© 2026 Balaji Textile's. Prototype preview — products, prices and images are illustrative.</small></footer>
+  <footer class="site-footer"><a class="wordmark footer-mark" href="#">BALAJI<span> TEXTILE'S</span></a><p>Everyday fashion for everyone.</p><p class="footer-links"><a href="#shipping">SHIPPING</a><a href="#payments">PAYMENTS</a><a href="#returns">RETURNS</a><a href="https://www.instagram.com/_balaji_textiles_/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a></p><small>© 2026 Balaji Textile's. Prototype preview — products, prices and images are illustrative.</small></footer>
   <div class="overlay" id="overlay" hidden></div>
   <section class="product-detail" id="product-detail" role="dialog" aria-modal="true" aria-label="Product details" hidden><button class="detail-close" id="product-detail-close" aria-label="Close product details">×</button><div id="product-detail-content" class="product-detail-content"></div></section>
   <aside class="side-panel" id="bag-panel" aria-label="Shopping bag" aria-hidden="true"><div class="panel-head"><h2>Your bag <span id="panel-count">(0)</span></h2><button class="close-panel" data-close aria-label="Close">×</button></div><div id="bag-items" class="bag-items"></div><div class="bag-bottom"><div class="subtotal"><span>SUBTOTAL</span><strong id="bag-total">₹0</strong></div><p>Shipping and taxes calculated at checkout.</p><button class="primary-button" id="checkout-button">CONTINUE TO CHECKOUT</button><small>Demo only. No orders or payments are processed.</small></div></aside>
   <aside class="side-panel" id="wishlist-panel" aria-label="Wishlist" aria-hidden="true"><div class="panel-head"><h2>Your wishlist</h2><button class="close-panel" data-close aria-label="Close">×</button></div><div id="wishlist-items" class="bag-items"></div></aside>
+  <section class="checkout-modal" id="checkout-modal" role="dialog" aria-modal="true" aria-label="Checkout preview" hidden>
+    <button class="detail-close" id="checkout-close" aria-label="Close checkout">×</button>
+    <div class="checkout-heading"><p class="kicker">ALMOST YOURS</p><h2>Checkout preview</h2><p>Enter delivery details to preview your order. Nothing will be charged or sent to the shop.</p></div>
+    <form id="checkout-form" class="checkout-form"><div class="checkout-fields">
+      <label>Full name<input name="name" autocomplete="name" required placeholder="Your name"></label>
+      <label>Mobile number<input name="phone" inputmode="tel" autocomplete="tel" pattern="[6-9][0-9]{9}" required placeholder="10-digit mobile number"></label>
+      <label>Email (optional)<input name="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+      <label>PIN code<input name="pincode" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="postal-code" required placeholder="6-digit PIN code"></label>
+      <label class="field-wide">Full delivery address<textarea name="address" autocomplete="street-address" required placeholder="House number, street, area"></textarea></label>
+      <label>City<input name="city" autocomplete="address-level2" required placeholder="City"></label>
+      <label>State<input name="state" autocomplete="address-level1" required placeholder="State"></label>
+    </div><div class="checkout-summary"><h3>Delivery & payment</h3><p><strong>Shipping:</strong> To be confirmed by the shop</p><p><strong>Payment:</strong> Choose a preferred method for this preview</p>
+      <label class="payment-choice"><input type="radio" name="payment" value="UPI (preview)" required> UPI</label>
+      <label class="payment-choice"><input type="radio" name="payment" value="Card (preview)"> Debit / Credit card</label>
+      <label class="payment-choice"><input type="radio" name="payment" value="Cash on delivery (preview)"> Cash on delivery</label>
+      <div class="checkout-total"><span>Product subtotal</span><strong id="checkout-subtotal">₹0</strong></div><small>Shipping fee and final total cannot be calculated until the shop confirms its delivery policy.</small>
+    </div><button class="primary-button" type="submit">REVIEW DEMO ORDER</button><p class="checkout-disclaimer">DEMO ONLY · No payment, booking, order or delivery request will be submitted.</p></form>
+    <div id="checkout-result" class="checkout-result" hidden></div>
+  </section>
   <nav class="mobile-dock" aria-label="Quick navigation"><a class="dock-link" href="#"><span>⌂</span><small>HOME</small></a><a class="dock-link" href="#new-arrivals"><span>▦</span><small>SHOP</small></a><button class="dock-link" id="dock-wishlist"><span>♡</span><small>SAVED</small></button><button class="dock-link" id="dock-bag"><span>▢<i id="dock-bag-count">0</i></span><small>BAG</small></button></nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
-  <script src="script.js?v=20261201-6"></script>
+  <script src="script.js?v=20261201-7"></script>
 </body>
 </html>
