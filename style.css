@@ -123,3 +123,55 @@ body{font-family:var(--sans);background-color:#eef5e7;background-image:linear-gr
 .mobile-dock{background:#e8f3df;border-top:4px solid #477b3e}.dock-link{color:#28552e}.dock-link small{font-family:var(--display);font-size:7px}
 .checkout-heading h2{font-size:19px;line-height:1.8}.checkout-summary,.payment-step{background:#e8f1df;border:3px solid #b5cda7}.payment-step h3{font-family:var(--display);font-size:13px;line-height:1.8}.payment-step-options label{border:2px solid #a8c399;background:#f8fbf3}
 @media(max-width:600px){.wordmark{font-size:10px;line-height:1.8}.wordmark span{font-size:7px}.hero{min-height:480px}.hero h1{font-size:29px}.category-card{min-height:230px}.category-card strong{font-size:12px}.brand-banner h2{font-size:20px}.mobile-dock{height:68px}.dock-link small{font-size:6px}.product-grid{gap:17px 10px}}
+
+
+/* BLOCK WORLD + ORIGINAL BALAJI ORANGE–PINK–PURPLE GRADIENT */
+:root{
+ --ink:#191916;
+ --paper:#f7f4f2;
+ --line:#eadfdc;
+ --accent:#ff4d24;
+ --gradient:linear-gradient(115deg,#ff4d24 0%,#ff7a18 48%,#d92cff 100%);
+}
+body{background-color:#fff8f4;background-image:linear-gradient(90deg,rgba(255,77,36,.035) 1px,transparent 1px),linear-gradient(rgba(217,44,255,.035) 1px,transparent 1px)}
+.announcement{background:var(--gradient);color:#fff;border-bottom:4px solid #7137a0}
+.site-header{background:linear-gradient(110deg,#fff7f1 0%,#fff 55%,#fff2fb 100%);border-bottom:4px solid transparent;border-image:var(--gradient) 1;box-shadow:0 5px 0 rgba(217,44,255,.12)}
+.wordmark{color:#27201f;text-shadow:2px 2px 0 #ffd3bd}
+.wordmark span{color:#a33b6b}
+.main-nav a,.icon-button,.bag-button{color:#29201f}
+.bag-button{border-bottom:3px solid #ff4d24}
+.hero{background-color:#241b25;border-bottom:10px solid #7137a0}
+.hero-shade{background:linear-gradient(90deg,rgba(25,15,22,.82),rgba(25,15,22,.12)),linear-gradient(115deg,rgba(255,77,36,.22),rgba(217,44,255,.18))}
+.hero h1 em,.brand-banner h2 em,.newsletter h2 em{color:#ff9b69}
+.kicker{color:#ff7442}
+.light-cta{background:var(--gradient);color:#fff;border:3px solid #7137a0;box-shadow:5px 5px 0 #351d3b}
+.intro,.newsletter{background:#fff8f4}
+.intro h2,.section-title h2,.policy-section h2{color:#30201f}
+.category-card{outline-color:#d94a42;box-shadow:6px 6px 0 #d8a2c0}
+.category-card:before{background:linear-gradient(0deg,rgba(28,13,22,.82),rgba(28,13,22,.02) 75%),linear-gradient(115deg,rgba(255,77,36,.12),rgba(217,44,255,.12))}
+.shop-section{background:#fff0e9;border-top:5px solid #ff7a18;border-bottom:5px solid #d92cff}
+.chip{border-color:#e58b74;color:#8b382c;box-shadow:3px 3px 0 #edc3b8}
+.chip.active,.chip:hover{background:var(--gradient);color:#fff;border-color:#d92cff}
+.product-card{background:#fffaf7;border-color:#e7b5a7;box-shadow:4px 4px 0 #d9b1cb}
+.product-tag{background:#ffcfad;border-color:#d85c36;color:#51251c}
+.wish-button{border-color:#df8a78}
+.product-category{color:#b44a35}
+.product-name,.product-price{color:#392321}
+.add-button{background:var(--gradient);border-color:#8c347a;color:#fff;box-shadow:3px 3px 0 #d6a0c2}
+.add-button:hover{background:#281b25;color:#fff;border-color:#281b25}
+.brand-banner{background:linear-gradient(115deg,#211b1b 0%,#38202d 58%,#541b55 100%);border-top:9px solid #ff7a18;border-bottom:9px solid #d92cff}
+.service-strip article,.policy-note{background:#fff0e9;border-color:#e7a28c;box-shadow:4px 4px 0 #d9b1cb}
+.service-strip article strong{color:#8e392e}
+.payment-pills span{background:#fff0e9;border-color:#e7a28c;box-shadow:3px 3px 0 #d9b1cb}
+.site-footer{background:#fff0e9;border-top:8px solid #ff7a18}
+.site-footer a[href*="instagram"],.footer-links a{color:#d94a42}
+.primary-button{background:var(--gradient);border-color:#78316f;box-shadow:4px 4px 0 #d9a4c6}
+.primary-button:hover{background:linear-gradient(115deg,#d92cff,#ff4d24)}
+.side-panel,.product-detail,.checkout-modal{border-color:#d94a42;box-shadow:8px 8px 0 rgba(130,42,95,.22)}
+.toast{background:var(--gradient);border-color:#7137a0}
+.mobile-dock{background:linear-gradient(110deg,#fff7f1,#fff2fb);border-top:4px solid #d94a42}
+.dock-link{color:#30201f}
+.dock-link i{background:var(--gradient)}
+.checkout-summary,.payment-step{background:#fff0e9;border-color:#e7a28c}
+.payment-step-options label{border-color:#e7a28c;background:#fffaf7}
+@media(max-width:600px){.site-header{background:linear-gradient(110deg,#fff7f1,#fff2fb)}}
