@@ -38,6 +38,9 @@ function renderProducts() {
 function openProduct(id) {
   const p = products.find(item => item.id === id);
   if (!p) return;
+  const hasSize = ["Men", "Women", "Kids"].includes(p.category) && !p.subcategory;
+  const choiceLabel = hasSize ? "Choose size" : (p.subcategory ? "Choose style" : "Choose option");
+  const choiceOptions = hasSize ? ["S", "M", "L", "XL", "XXL"].map(size => `<option value="${size}">${size}</option>`).join("") : (p.subcategory ? "<option>Classic</option><option>Printed</option><option>Border design</option>" : "<option>Standard</option><option>Option 2</option><option>Option 3</option>");
   $("product-detail-content").innerHTML = `
     <img class="detail-image" src="${p.image}" alt="${p.name}">
     <div class="detail-copy">
@@ -45,9 +48,9 @@ function openProduct(id) {
       <h2>${p.name}</h2>
       <strong class="detail-price">${money(p.price)}</strong>
       <p class="detail-description">A sample product listing for Balaji Textile's. Confirm the actual fabric, colour, measurements and availability with the shop before publishing.</p>
-      <label class="detail-label" for="detail-choice">${p.subcategory ? "Choose style" : "Choose option"}</label>
+      <label class="detail-label" for="detail-choice">${choiceLabel}</label>
       <select id="detail-choice" class="detail-select">
-        ${p.subcategory ? '<option>Classic</option><option>Printed</option><option>Border design</option>' : '<option>Standard</option><option>Option 2</option><option>Option 3</option>'}
+        ${choiceOptions}
       </select>
       <button class="primary-button" onclick="addToBag(${p.id}, document.getElementById('detail-choice').value);closeProduct()">ADD TO BAG</button>
     </div>`;
