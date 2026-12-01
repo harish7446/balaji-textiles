@@ -93,3 +93,12 @@ $("checkout-button").addEventListener("click",() => toast("Checkout is a preview
 renderProducts();
 renderBag();
 renderWishlist();
+document.querySelectorAll("[data-category], [data-nav-category]").forEach(link => {
+  link.addEventListener("click", () => {
+    const category = link.dataset.category || link.dataset.navCategory;
+    if (!category) return;
+    activeFilter = category;
+    document.querySelectorAll(".chip").forEach(chip => chip.classList.toggle("active", chip.dataset.filter === category));
+    renderProducts();
+  });
+});
