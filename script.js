@@ -6,7 +6,11 @@ const products = [
   {id:5,name:"Floral Day Dress",category:"Women",price:1099,tag:"NEW",image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80"},
   {id:6,name:"Weekend Style",category:"Women",price:899,tag:"",image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80"},
   {id:7,name:"Little Explorer Outfit",category:"Kids",price:599,tag:"",image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80"},
-  {id:8,name:"Soft Home Cushion",category:"Home",price:399,tag:"",image:"https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=700&q=80"}
+  {id:8,name:"Soft Home Cushion",category:"Home",price:399,tag:"",image:"https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=700&q=80"},
+  {id:9,name:"Classic Cotton Saree",category:"Women",subcategory:"Sarees",price:899,tag:"NEW",image:"https://cdn.pixabay.com/photo/2015/04/22/15/08/saree-734918_1280.jpg"},
+  {id:10,name:"Traditional Printed Saree",category:"Women",subcategory:"Sarees",price:1099,tag:"",image:"https://cdn.pixabay.com/photo/2015/04/22/15/08/saree-734918_1280.jpg"},
+  {id:11,name:"Madurai Sungudi Cotton Saree",category:"Women",subcategory:"Sungudi Cotton",price:799,tag:"TRADITIONAL",image:"https://cdn.pixabay.com/photo/2015/04/22/15/08/saree-734918_1280.jpg"},
+  {id:12,name:"Sungudi Cotton Zari Border Saree",category:"Women",subcategory:"Sungudi Cotton",price:999,tag:"",image:"https://cdn.pixabay.com/photo/2015/04/22/15/08/saree-734918_1280.jpg"}
 ];
 let activeFilter = "All";
 let searchTerm = "";
@@ -16,7 +20,7 @@ const money = value => "₹" + value.toLocaleString("en-IN");
 const $ = id => document.getElementById(id);
 
 function renderProducts() {
-  let visible = products.filter(p => (activeFilter === "All" || p.category === activeFilter) && (p.name + " " + p.category).toLowerCase().includes(searchTerm.toLowerCase()));
+  let visible = products.filter(p => (activeFilter === "All" || p.category === activeFilter || p.subcategory === activeFilter) && (p.name + " " + p.category + " " + (p.subcategory || "")).toLowerCase().includes(searchTerm.toLowerCase()));
   const sort = $("sort-select").value;
   if (sort === "low") visible.sort((a,b) => a.price-b.price);
   if (sort === "high") visible.sort((a,b) => b.price-a.price);
