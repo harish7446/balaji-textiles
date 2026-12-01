@@ -49,7 +49,7 @@ function openProduct(id) {
       <select id="detail-choice" class="detail-select">
         ${p.subcategory ? '<option>Classic</option><option>Printed</option><option>Border design</option>' : '<option>Standard</option><option>Option 2</option><option>Option 3</option>'}
       </select>
-      <button class="primary-button" onclick="addToBag(${p.id});closeProduct()">ADD TO BAG</button>
+      <button class="primary-button" onclick="addToBag(${p.id}, document.getElementById('detail-choice').value);closeProduct()">ADD TO BAG</button>
     </div>`;
   $("overlay").hidden = false;
   $("product-detail").hidden = false;
@@ -58,10 +58,10 @@ function closeProduct() {
   $("product-detail").hidden = true;
   if (!$("bag-panel").classList.contains("open") && !$("wishlist-panel").classList.contains("open")) $("overlay").hidden = true;
 }
-function addToBag(id) {
+function addToBag(id, variant = "") {
   const product = products.find(p => p.id === id);
-  const item = cart.find(p => p.id === id);
-  if (item) item.quantity += 1; else cart.push({...product,quantity:1});
+  const item = cart.find(p => p.id === id && (p.variant || "") === variant);
+  if (item) item.quantity += 1; else cart.push({...product,variant,quantity:1});
   renderBag(); toast(product.name + " added to your bag");
 }
 function removeFromBag(id) { cart = cart.filter(p => p.id !== id); renderBag(); }
@@ -70,7 +70,7 @@ function renderBag() {
   $("bag-count").textContent = count;
   if ($("dock-bag-count")) $("dock-bag-count").textContent = count;
   $("panel-count").textContent = "(" + count + ")";
-  $("bag-items").innerHTML = cart.length ? cart.map(p => `<div class="bag-row"><img src="${p.image}" alt=""><div><strong>${p.name}</strong><small>${money(p.price)} × ${p.quantity}</small><button onclick="removeFromBag(${p.id})">REMOVE</button></div><strong>${money(p.price*p.quantity)}</strong></div>`).join("") : '<div class="empty-state">Your bag is waiting for something good.</div>';
+  $("bag-items").innerHTML = cart.length ? cart.map(p => `<div class="bag-row"><img src="${p.image}" alt=""><div><strong>${p.name}</strong><small>${money(p.price)} × ${p.quantity}${p.variant ? " · " + p.variant : ""}</small><button onclick="removeFromBag(${p.id})">REMOVE</button></div><strong>${money(p.price*p.quantity)}</strong></div>`).join("") : '<div class="empty-state">Your bag is waiting for something good.</div>';
   $("bag-total").textContent = money(cart.reduce((sum,p) => sum+p.price*p.quantity,0));
 }
 function toggleWishlist(id) {
