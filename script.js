@@ -32,7 +32,7 @@ function renderProducts() {
         ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
         <button class="wish-button ${wishlist.includes(p.id) ? "saved" : ""}" onclick="toggleWishlist(${p.id})" aria-label="Add ${p.name} to wishlist">${wishlist.includes(p.id) ? "♥" : "♡"}</button>
       </div>
-      <div class="product-info"><span class="product-category">${p.category.toUpperCase()}</span><h3 class="product-name">${p.name}</h3><span class="product-price">${money(p.price)}</span><button class="add-button" onclick="openProduct(${p.id})">VIEW DETAILS</button></div>
+      <div class="product-info"><span class="product-category">${p.category.toUpperCase()}</span><h3 class="product-name">${p.name}</h3><span class="product-price">${money(p.price)}</span>${["Men","Women","Kids"].includes(p.category) && !p.subcategory ? '<small class="product-sizes">S · M · L · XL · XXL</small>' : ""}<button class="add-button" onclick="openProduct(${p.id})">VIEW DETAILS</button></div>
     </article>`).join("") : '<div class="empty-state">No products found. Try another search or category.</div>';
 }
 function openProduct(id) {
