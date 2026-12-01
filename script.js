@@ -115,7 +115,7 @@ $("bag-toggle").addEventListener("click",() => openPanel("bag-panel"));
 $("wishlist-toggle").addEventListener("click",() => { renderWishlist(); openPanel("wishlist-panel"); });
 if ($("dock-bag")) $("dock-bag").addEventListener("click",() => openPanel("bag-panel"));
 if ($("dock-wishlist")) $("dock-wishlist").addEventListener("click",() => { renderWishlist(); openPanel("wishlist-panel"); });
-$("overlay").addEventListener("click",() => { closePanels(); closeProduct(); });
+$("overlay").addEventListener("click",() => { closePanels(); closeProduct(); if (!$("checkout-modal").hidden) closeCheckout(); });
 $("product-detail-close").addEventListener("click",closeProduct);
 document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click",closePanels));
 $("menu-toggle").addEventListener("click",() => {
@@ -123,7 +123,32 @@ $("menu-toggle").addEventListener("click",() => {
   $("menu-toggle").setAttribute("aria-expanded",String(open));
 });
 document.querySelectorAll(".main-nav a").forEach(link => link.addEventListener("click",() => { $("main-nav").classList.remove("open"); $("menu-toggle").setAttribute("aria-expanded","false"); }));
-$("checkout-button").addEventListener("click",() => toast("Checkout is a preview only — no payment is taken."));
+function openCheckout() {
+  if (!cart.length) { toast("Your bag is empty"); return; }
+  closePanels();
+  $("checkout-subtotal").textContent = money(cart.reduce((sum,p)=>sum+p.price*p.quantity,0));
+  $("checkout-result").hidden = true;
+  $("checkout-form").hidden = false;
+  $("checkout-modal").hidden = false;
+  $("overlay").hidden = false;
+}
+function closeCheckout() {
+  $("checkout-modal").hidden = true;
+  $("overlay").hidden = true;
+}
+$("checkout-button").addEventListener("click",openCheckout);
+$("checkout-close").addEventListener("click",closeCheckout);
+$("checkout-form").addEventListener("submit",event => {
+  event.preventDefault();
+  if (!cart.length) { toast("Your bag is empty"); closeCheckout(); return; }
+  const data = new FormData(event.currentTarget);
+  const lines = cart.map(p => p.name + " (" + (p.variant || "Standard") + ") × " + p.quantity).join("\n");
+  const total = money(cart.reduce((sum,p)=>sum+p.price*p.quantity,0));
+  $("checkout-result").textContent = "DEMO PREVIEW ONLY — NO ORDER PLACED\nThank you, " + data.get("name") + ".\nItems: " + lines + "\nProduct subtotal: " + total + "\nDelivery fee: Pending shop policy\nPreferred payment: " + data.get("payment") + "\nThe shop has not received your details. No payment was taken.";
+  $("checkout-result").hidden = false;
+  $("checkout-form").hidden = true;
+});
+
 renderProducts();
 renderBag();
 renderWishlist();
