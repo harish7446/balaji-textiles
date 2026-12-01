@@ -94,3 +94,32 @@
 .payment-step-options label{display:flex;align-items:center;gap:10px;padding:13px;background:#fff;border:1px solid var(--line);font-size:12px;font-weight:700}
 .payment-step .primary-button:disabled{background:#aaa;cursor:not-allowed;opacity:1}
 .back-to-details{border:0;background:transparent;padding:12px 0;font-size:10px;font-weight:900;letter-spacing:1px;color:#333}
+
+/* BALAJI TEXTILE & READYMADE — voxel / block-world visual theme */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Nunito:wght@400;600;700;800;900&display=swap');
+:root{--ink:#17251c;--paper:#f1f6e9;--line:#c5d7b5;--accent:#62b64b;--sans:'Nunito',Arial,sans-serif;--display:'Press Start 2P',monospace}
+body{font-family:var(--sans);background-color:#eef5e7;background-image:linear-gradient(90deg,rgba(50,107,57,.045) 1px,transparent 1px),linear-gradient(rgba(50,107,57,.045) 1px,transparent 1px);background-size:24px 24px}
+.announcement{height:auto;min-height:34px;background:#315f35;color:#eaffd8;font-size:9px;letter-spacing:1px;border-bottom:4px solid #8c5b35}
+.site-header{background:#e8f3df;border-bottom:4px solid #477b3e;box-shadow:0 5px 0 #c5d7b5}
+.wordmark{font-family:var(--display);font-size:13px;line-height:1.7;letter-spacing:-.8px;color:#28552e;text-shadow:2px 2px 0 #b7d99b}
+.wordmark span{font-family:var(--sans);font-size:9px;letter-spacing:1px;color:#7a4d2a;text-shadow:none}
+.main-nav a,.icon-button,.bag-button{color:#28552e;font-weight:900}.bag-button{border-bottom:3px solid #28552e}
+.hero{min-height:570px;background-color:#69b94d;border-bottom:10px solid #8c5b35}.hero-shade{background:linear-gradient(90deg,rgba(15,45,22,.78),rgba(15,45,22,.08))}.hero-copy{z-index:1}
+.hero h1,.brand-banner h2,.newsletter h2,.intro h2,.section-title h2,.category-card strong,.panel-head h2,.policy-section h2,.checkout-heading h2,.detail-copy h2,.service-strip article strong{font-family:var(--display);letter-spacing:-1px;text-transform:uppercase}
+.hero h1{font-size:clamp(28px,5vw,54px);line-height:1.55;text-shadow:4px 4px 0 #244d2a}.hero h1 em,.brand-banner h2 em,.newsletter h2 em{color:#c9ff86}.hero-copy>p:not(.kicker){font-weight:800;color:#f0ffe9}
+.kicker{font-family:var(--display);font-size:9px;line-height:1.8;color:#397c36;letter-spacing:0}
+.light-cta{font-family:var(--display);font-size:9px;line-height:1.8;background:#f3c65b;color:#283f25;border:3px solid #7b512c;border-radius:0;box-shadow:5px 5px 0 #263f28;padding:13px 16px}
+.intro,.newsletter{background:#f4f8ed}.intro h2,.section-title h2{font-size:clamp(18px,2.5vw,27px);line-height:1.7;color:#28552e}
+.category-grid{gap:16px}.category-card{border:4px solid #fff;outline:3px solid #477b3e;border-radius:0;box-shadow:6px 6px 0 #9db88e;min-height:330px}.category-card:before{background:linear-gradient(0deg,rgba(15,45,22,.82),rgba(15,45,22,.02) 75%)}
+.category-card strong{font-size:17px;line-height:1.6;text-shadow:2px 2px #244d2a}.category-card b,.category-card span{font-family:var(--display);font-size:8px;line-height:1.8}
+.shop-section{background:#e8f1df;border-top:5px solid #8c5b35;border-bottom:5px solid #8c5b35}.chip{border:2px solid #5e8c4e;background:#f7faef;color:#315f35;border-radius:0;font-family:var(--display);font-size:8px;box-shadow:3px 3px 0 #b2c8a4}.chip.active,.chip:hover{background:#315f35;color:#efffe7;border-color:#203f27}
+.product-card{background:#f8fbf3;border:3px solid #c3d8b4;box-shadow:4px 4px 0 #a7bf98;padding:5px}.product-image-wrap{border:2px solid #d5e4cb;background:#dbe8d2}.product-tag{background:#f5cb60;border:2px solid #80562f;color:#49331e;font-family:var(--display);font-size:7px}.wish-button{border:2px solid #6d995e;border-radius:0;background:#f8fbf3}.product-info{padding:12px 6px}
+.product-category{font-family:var(--display);font-size:7px;color:#4d7e42;line-height:1.8}.product-name,.product-price{font-weight:900;color:#315f35}.add-button{background:#f3c65b;border:3px solid #80562f;color:#352b19;font-family:var(--display);font-size:8px;line-height:1.8;box-shadow:3px 3px 0 #b18a45}.add-button:hover{background:#315f35;color:#fff;border-color:#203f27}
+.brand-banner{background:#315f35;border-top:9px solid #8c5b35;border-bottom:9px solid #8c5b35}.brand-banner h2{font-size:clamp(20px,3vw,35px);line-height:1.7}
+.service-strip article,.policy-note{background:#e4f0d9;border:3px solid #8caf7d;box-shadow:4px 4px 0 #b1c9a5}.service-strip article strong{font-size:12px;line-height:1.8;color:#315f35}.policy-section h2{font-size:clamp(17px,2.5vw,26px);line-height:1.7;color:#315f35}
+.payment-pills span{background:#e4f0d9;border:3px solid #8caf7d;box-shadow:3px 3px 0 #b1c9a5;font-weight:900}.site-footer{background:#dcebd2;border-top:8px solid #8c5b35;border-image:none}
+.primary-button{background:#315f35;border:3px solid #1e4327;border-radius:0;box-shadow:4px 4px 0 #9bb88d;font-family:var(--display);font-size:9px;line-height:1.8}.primary-button:hover{background:#4d8c3d}
+.side-panel,.product-detail,.checkout-modal{border:5px solid #477b3e;border-radius:0;box-shadow:8px 8px 0 rgba(28,66,34,.28)}.panel-head h2{font-size:15px;line-height:1.7}.toast{background:#315f35;border:3px solid #8caf7d;border-radius:0;font-weight:900}
+.mobile-dock{background:#e8f3df;border-top:4px solid #477b3e}.dock-link{color:#28552e}.dock-link small{font-family:var(--display);font-size:7px}
+.checkout-heading h2{font-size:19px;line-height:1.8}.checkout-summary,.payment-step{background:#e8f1df;border:3px solid #b5cda7}.payment-step h3{font-family:var(--display);font-size:13px;line-height:1.8}.payment-step-options label{border:2px solid #a8c399;background:#f8fbf3}
+@media(max-width:600px){.wordmark{font-size:10px;line-height:1.8}.wordmark span{font-size:7px}.hero{min-height:480px}.hero h1{font-size:29px}.category-card{min-height:230px}.category-card strong{font-size:12px}.brand-banner h2{font-size:20px}.mobile-dock{height:68px}.dock-link small{font-size:6px}.product-grid{gap:17px 10px}}
