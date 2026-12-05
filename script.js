@@ -2,6 +2,8 @@
 const SUPABASE_URL = "https://zyttmakksegefjfddhfm.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_g3T7jfwe5E73Vb7ZcOKeIA_LMyDqH8P";
 const supabaseClient = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+// Use the deployed GitHub Pages URL for email confirmation instead of localhost.
+const AUTH_REDIRECT_URL = window.location.origin + window.location.pathname;
 let catalogueSource = "preview";
 async function loadStoreProducts() {
   if (!supabaseClient) return;
@@ -418,7 +420,7 @@ $("auth-form").addEventListener("submit",async event => {
   try {
     if (authMode === "signup") {
       const fullName = String(form.get("full_name") || "").trim();
-      const {data,error} = await supabaseClient.auth.signUp({email,password,options:{data:{full_name:fullName}}});
+      const {data,error} = await supabaseClient.auth.signUp({email,password,options:{data:{full_name:fullName},emailRedirectTo:AUTH_REDIRECT_URL}});
       if (error) throw error;
       if (data.session) {
         setAuthMessage("Account created and signed in.");
