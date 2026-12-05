@@ -1,3 +1,24 @@
+// Supabase public browser client. Publishable key is protected by database RLS.
+const SUPABASE_URL = "https://zyttmakksegefjfddhfm.supabase.co";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_g3T7jfwe5E73Vb7ZcOKeIA_LMyDqH8P";
+const supabaseClient = window.supabase?.createClient ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+let catalogueSource = "preview";
+async function loadStoreProducts() {
+  if (!supabaseClient) return;
+  try {
+    const result = await supabaseClient.from("products").select("id,name,description,base_price,primary_image_url,gender,product_type,categories(name),product_images(image_url,sort_order)").eq("is_active", true).order("created_at", {ascending:false});
+    if (result.error) throw result.error;
+    if (!result.data || result.data.length === 0) return;
+    const live = result.data.map(p => ({
+      id:p.id, name:p.name, category:p.categories?.name || ({men:"Men",women:"Women",kids:"Kids",home:"Home",unisex:"Men"}[p.gender] || "Women"),
+      subcategory:p.product_type || "", price:Number(p.base_price), tag:"",
+      image:p.primary_image_url || (p.product_images || []).sort((a,b)=>a.sort_order-b.sort_order)[0]?.image_url || "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=700&q=80",
+      description:p.description || ""
+    }));
+    products.splice(0, products.length, ...live);
+    catalogueSource = "supabase";
+  } catch (e) { console.error("Supabase catalogue load failed:", e.message); }
+}
 const products = [
   {id:1,name:"Relaxed Cotton Shirt",category:"Men",price:799,tag:"NEW",image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80"},
   {id:2,name:"Everyday Essential Tee",category:"Men",price:499,tag:"BESTSELLER",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"},
@@ -25,7 +46,7 @@ function renderProducts() {
   const sort = $("sort-select").value;
   if (sort === "low") visible.sort((a,b) => a.price-b.price);
   if (sort === "high") visible.sort((a,b) => b.price-a.price);
-  $("results-note").textContent = searchTerm ? visible.length + " matching sample products" : "Showing " + visible.length + " sample products for preview";
+  $("results-note").textContent = catalogueSource === "supabase" ? (searchTerm ? visible.length + " matching shop products" : "Showing " + visible.length + " products from Balaji Textile") : (searchTerm ? visible.length + " matching sample products" : "Showing " + visible.length + " sample products for preview");
   $("product-grid").innerHTML = visible.length ? visible.map(p => `
     <article class="product-card">
       <div class="product-image-wrap">
@@ -214,7 +235,7 @@ $("back-to-details").addEventListener("click",() => {
   $("checkout-heading").querySelector("p:last-child").textContent = "Enter delivery details to preview your order. Nothing will be charged or sent to the shop.";
 });
 
-renderProducts();
+loadStoreProducts().then(() => renderProducts());
 renderBag();
 renderWishlist();
 document.querySelectorAll("[data-category], [data-nav-category]").forEach(link => {
