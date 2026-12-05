@@ -20,6 +20,7 @@
       <a href="#new-arrivals">NEW IN</a><a href="#new-arrivals" data-nav-category="Men">MEN</a><a href="#new-arrivals" data-nav-category="Women">WOMEN</a><a href="#new-arrivals" data-nav-category="Sarees">SAREES</a><a href="#new-arrivals" data-nav-category="Sungudi Cotton">SUNGUDI COTTON</a><a href="#new-arrivals" data-nav-category="Kids">KIDS</a><a href="#new-arrivals" data-nav-category="Home">HOME & LIVING</a>
     </nav>
     <div class="header-actions">
+      <button class="icon-button" id="account-toggle" aria-label="Account">ACCOUNT</button>
       <button class="icon-button" id="search-toggle" aria-label="Search">⌕</button>
       <button class="icon-button" id="wishlist-toggle" aria-label="Wishlist">♡</button>
       <button class="bag-button" id="bag-toggle">BAG <span id="bag-count">0</span></button>
@@ -91,6 +92,20 @@
       <button class="back-to-details" id="back-to-details" type="button">← EDIT DELIVERY DETAILS</button>
     </section>
     <div id="checkout-result" class="checkout-result" hidden></div>
+  </section>
+
+  <section class="auth-modal" id="auth-modal" role="dialog" aria-modal="true" aria-label="Customer account" hidden>
+    <button class="detail-close" id="auth-close" aria-label="Close account">×</button>
+    <div class="checkout-heading"><p class="kicker">BALAJI CUSTOMER CLUB</p><h2 id="auth-title">Welcome back.</h2><p id="auth-description">Sign in or create an account to manage your shopping.</p></div>
+    <div id="auth-signed-in" hidden><p id="auth-user-label"></p><button class="primary-button" id="auth-signout" type="button">SIGN OUT</button></div>
+    <form id="auth-form" class="checkout-form">
+      <label>Email address<input name="email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+      <label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required placeholder="At least 8 characters"></label>
+      <label id="auth-name-field" hidden>Full name<input name="full_name" autocomplete="name" placeholder="Your name"></label>
+      <button class="primary-button" id="auth-submit" type="submit">SIGN IN</button>
+      <button class="back-to-details" id="auth-mode-toggle" type="button">CREATE A NEW ACCOUNT</button>
+      <p id="auth-message" class="checkout-disclaimer" role="status" aria-live="polite">Your password is handled by Supabase Auth, not stored in this website.</p>
+    </form>
   </section>
   <nav class="mobile-dock" aria-label="Quick navigation"><a class="dock-link" href="#"><span>⌂</span><small>HOME</small></a><a class="dock-link" href="#new-arrivals"><span>▦</span><small>SHOP</small></a><button class="dock-link" id="dock-wishlist"><span>♡</span><small>SAVED</small></button><button class="dock-link" id="dock-bag"><span>▢<i id="dock-bag-count">0</i></span><small>BAG</small></button></nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
