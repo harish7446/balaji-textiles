@@ -236,3 +236,8 @@ body{background-color:#fff8f5!important;background-image:linear-gradient(90deg,r
 .auth-modal .checkout-disclaimer{line-height:1.5}
 .auth-modal .primary-button:disabled{opacity:.6;cursor:wait}
 #account-toggle{font-size:10px;font-weight:900;letter-spacing:.06em}
+
+.auth-modal #account-profile-form{display:grid;gap:12px;margin:18px 0}
+.auth-modal #account-profile-form>label{display:grid;gap:7px;font-size:12px;font-weight:700}
+.auth-modal #account-profile-form input{width:100%;padding:13px;border:1px solid #d9b1cb;background:#fff;font:500 14px var(--sans)}
+.auth-modal #profile-message{min-height:18px}
