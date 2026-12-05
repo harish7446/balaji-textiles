@@ -285,7 +285,43 @@ async function refreshAuthState() {
   $("auth-signed-in").hidden = !session;
   $("auth-user-label").textContent = session ? "Signed in as " + (session.user.email || "customer") : "";
   $("account-toggle").textContent = session ? "MY ACCOUNT" : "ACCOUNT";
+  if (session) await loadAccountProfile();
 }
+async function loadAccountProfile() {
+  if (!supabaseClient) return;
+  const {data,error} = await supabaseClient.from("profiles").select("full_name,phone").maybeSingle();
+  if (error) {
+    $("profile-message").textContent = "Profile could not be loaded: " + error.message;
+    return;
+  }
+  $("account-profile-form").elements.full_name.value = data?.full_name || "";
+  $("account-profile-form").elements.phone.value = data?.phone || "";
+}
+$("account-profile-form").addEventListener("submit", async event => {
+  event.preventDefault();
+  if (!supabaseClient) return;
+  const sessionResult = await supabaseClient.auth.getSession();
+  const user = sessionResult.data.session?.user;
+  if (!user) return;
+  const form = new FormData(event.currentTarget);
+  const full_name = String(form.get("full_name") || "").trim();
+  const phone = String(form.get("phone") || "").trim();
+  if (phone && !/^[+0-9() -]{7,20}$/.test(phone)) {
+    $("profile-message").textContent = "Enter a valid phone number.";
+    return;
+  }
+  $("profile-save").disabled = true;
+  try {
+    const {error} = await supabaseClient.from("profiles").upsert({id:user.id,full_name,phone,role:"customer"},{onConflict:"id"});
+    if (error) throw error;
+    $("profile-message").textContent = "Profile saved.";
+    toast("Profile updated");
+  } catch (error) {
+    $("profile-message").textContent = error.message || "Unable to save profile.";
+  } finally {
+    $("profile-save").disabled = false;
+  }
+});
 $("account-toggle").addEventListener("click",openAuth);
 $("auth-close").addEventListener("click",closeAuth);
 $("auth-mode-toggle").addEventListener("click",() => setAuthMode(authMode === "signin" ? "signup" : "signin"));
@@ -334,6 +370,7 @@ if (supabaseClient) {
     $("auth-signed-in").hidden = !signedIn;
     $("auth-user-label").textContent = signedIn ? "Signed in as " + (session.user.email || "customer") : "";
     $("account-toggle").textContent = signedIn ? "MY ACCOUNT" : "ACCOUNT";
+    if (signedIn) loadAccountProfile();
   });
 }
 setAuthMode("signin");
