@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261205-16">
+  <link rel="stylesheet" href="style.css?v=20261205-17">
 </head>
 <body>
   <div class="announcement">WELCOME TO THE BLOCK WORLD <span>◆</span> BALAJI TEXTILE & READYMADES</div>
@@ -105,6 +105,11 @@
         <button class="primary-button" id="profile-save" type="submit">SAVE PROFILE</button>
         <p id="profile-message" class="checkout-disclaimer" role="status" aria-live="polite"></p>
       </form>
+      <section class="account-orders" aria-labelledby="orders-title">
+        <div class="account-orders-head"><div><p class="kicker">YOUR SHOPPING</p><h3 id="orders-title">My orders</h3></div><button type="button" id="orders-refresh" class="orders-refresh">REFRESH</button></div>
+        <p id="orders-message" class="orders-message" role="status" aria-live="polite">Your order history will appear here.</p>
+        <div id="customer-orders" class="customer-orders"></div>
+      </section>
       <button class="back-to-details" id="auth-signout" type="button">SIGN OUT</button>
     </div>
     <form id="auth-form" class="checkout-form">
@@ -119,6 +124,6 @@
   <nav class="mobile-dock" aria-label="Quick navigation"><a class="dock-link" href="#"><span>⌂</span><small>HOME</small></a><a class="dock-link" href="#new-arrivals"><span>▦</span><small>SHOP</small></a><button class="dock-link" id="dock-account" type="button"><span>♙</span><small>ACCOUNT</small></button><button class="dock-link" id="dock-wishlist"><span>♡</span><small>SAVED</small></button><button class="dock-link" id="dock-bag"><span>▢<i id="dock-bag-count">0</i></span><small>BAG</small></button></nav>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="script.js?v=20261205-16"></script>
+  <script src="script.js?v=20261205-17"></script>
 </body>
 </html>
