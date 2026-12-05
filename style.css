@@ -241,3 +241,74 @@ body{background-color:#fff8f5!important;background-image:linear-gradient(90deg,r
 .auth-modal #account-profile-form>label{display:grid;gap:7px;font-size:12px;font-weight:700}
 .auth-modal #account-profile-form input{width:100%;padding:13px;border:1px solid #d9b1cb;background:#fff;font:500 14px var(--sans)}
 .auth-modal #profile-message{min-height:18px}
+
+
+/* Responsive header alignment: compact top bar, account in mobile dock */
+@media (max-width: 1050px) {
+  .site-header { gap: 14px; }
+  .main-nav { display: none; }
+  .menu-toggle { display: block; order: 4; flex: 0 0 auto; }
+  .header-actions { margin-left: auto; gap: clamp(8px, 2vw, 16px); }
+  .wordmark { flex: 0 1 auto; min-width: 0; }
+}
+@media (max-width: 600px) {
+  .site-header {
+    height: 66px;
+    min-height: 66px;
+    padding: 0 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .wordmark {
+    display: block;
+    flex: 1 1 auto;
+    min-width: 0;
+    max-width: 48%;
+    white-space: normal;
+    font-size: clamp(8px, 2.7vw, 11px) !important;
+    line-height: 1.55 !important;
+    letter-spacing: -.35px;
+  }
+  .wordmark span {
+    display: block;
+    font-size: clamp(6px, 1.9vw, 8px) !important;
+    line-height: 1.35;
+    letter-spacing: .55px;
+    white-space: nowrap;
+  }
+  .header-actions {
+    flex: 0 0 auto;
+    margin-left: auto;
+    gap: 9px;
+  }
+  #account-toggle { display: none !important; }
+  .header-actions .icon-button { font-size: 20px; padding: 3px; }
+  .bag-button { font-size: 9px; padding: 6px 0; white-space: nowrap; }
+  .menu-toggle { order: 5; display: block; padding: 3px; font-size: 21px; }
+  .main-nav { top: 66px; }
+  .mobile-dock {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+    height: 68px;
+    padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+    gap: 0;
+  }
+  .mobile-dock .dock-link {
+    min-width: 0;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 3px 0;
+    border: 0;
+    background: transparent;
+    text-decoration: none;
+  }
+  .mobile-dock .dock-link > span { font-size: 19px; line-height: 1.1; }
+  .mobile-dock .dock-link small { font-size: 6px; line-height: 1.4; white-space: nowrap; }
+}
