@@ -338,8 +338,7 @@ async function loadCustomerOrders() {
       const terminal = ["cancelled","returned","refunded"].includes(status);
       const timeline = terminal
         ? history.map(entry => ({...entry,label:ORDER_LABELS[entry.status] || entry.status}))
-        : ORDER_STEPS.filter(step => history.some(entry=>entry.status===step) || step===status || ORDER_STEPS.indexOf(step)<ORDER_STEPS.indexOf(status))
-          .map(step => {
+        : ORDER_STEPS.map(step => {
             const entry = history.find(item=>item.status===step);
             return {status:step,label:ORDER_LABELS[step],created_at:entry?.created_at,note:entry?.note,done:!!entry || ORDER_STEPS.indexOf(step)<=ORDER_STEPS.indexOf(status)};
           });
