@@ -285,7 +285,7 @@ async function refreshAuthState() {
   $("auth-signed-in").hidden = !session;
   $("auth-user-label").textContent = session ? "Signed in as " + (session.user.email || "customer") : "";
   $("account-toggle").textContent = session ? "MY ACCOUNT" : "ACCOUNT";
-  if (session) await loadAccountProfile();
+  if (session) { await loadAccountProfile(); await loadCustomerOrders(); }
 }
 async function loadAccountProfile() {
   if (!supabaseClient) return;
@@ -297,6 +297,65 @@ async function loadAccountProfile() {
   $("account-profile-form").elements.full_name.value = data?.full_name || "";
   $("account-profile-form").elements.phone.value = data?.phone || "";
 }
+
+const ORDER_STEPS = ["pending","confirmed","processing","shipped","out_for_delivery","delivered"];
+const ORDER_LABELS = {
+  pending:"Order placed", confirmed:"Confirmed", processing:"Processing",
+  shipped:"Shipped", out_for_delivery:"Out for delivery", delivered:"Delivered",
+  cancelled:"Cancelled", returned:"Return initiated", refunded:"Refunded"
+};
+function escapeOrderText(value) {
+  return String(value ?? "").replace(/[&<>"']/g, ch => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+}
+function formatOrderDate(value) {
+  if (!value) return "Date unavailable";
+  return new Date(value).toLocaleString("en-IN",{dateStyle:"medium",timeStyle:"short"});
+}
+async function loadCustomerOrders() {
+  if (!supabaseClient || !$("customer-orders")) return;
+  $("orders-message").textContent = "Loading your orders…";
+  $("orders-refresh").disabled = true;
+  try {
+    const {data:{session}} = await supabaseClient.auth.getSession();
+    if (!session) {
+      $("orders-message").textContent = "Sign in to see your orders.";
+      $("customer-orders").innerHTML = "";
+      return;
+    }
+    const {data,error} = await supabaseClient.from("orders")
+      .select("id,order_number,created_at,updated_at,order_status,payment_status,payment_method,subtotal,discount_amount,shipping_amount,total_amount,courier_name,tracking_number,order_items(product_name,size,color,quantity,unit_price,line_total),order_status_history(status,note,created_at)")
+      .order("created_at",{ascending:false});
+    if (error) throw error;
+    if (!data?.length) {
+      $("orders-message").textContent = "No orders yet. Your confirmed purchases will appear here.";
+      $("customer-orders").innerHTML = "";
+      return;
+    }
+    $("orders-message").textContent = data.length + (data.length === 1 ? " order found." : " orders found.");
+    $("customer-orders").innerHTML = data.map(order => {
+      const status = order.order_status || "pending";
+      const history = (order.order_status_history || []).slice().sort((a,b)=>new Date(a.created_at)-new Date(b.created_at));
+      const terminal = ["cancelled","returned","refunded"].includes(status);
+      const timeline = terminal
+        ? history.map(entry => ({...entry,label:ORDER_LABELS[entry.status] || entry.status}))
+        : ORDER_STEPS.filter(step => history.some(entry=>entry.status===step) || step===status || ORDER_STEPS.indexOf(step)<ORDER_STEPS.indexOf(status))
+          .map(step => {
+            const entry = history.find(item=>item.status===step);
+            return {status:step,label:ORDER_LABELS[step],created_at:entry?.created_at,note:entry?.note,done:!!entry || ORDER_STEPS.indexOf(step)<=ORDER_STEPS.indexOf(status)};
+          });
+      const items = (order.order_items || []).map(item => `<li><span>${escapeOrderText(item.product_name)}${item.size ? " · "+escapeOrderText(item.size):""}${item.color ? " · "+escapeOrderText(item.color):""} × ${Number(item.quantity)||0}</span><strong>${money(Number(item.line_total)||0)}</strong></li>`).join("");
+      const steps = timeline.map(entry => `<li class="order-step ${entry.done===false?"":"is-done"}"><span class="order-step-dot"></span><div><strong>${escapeOrderText(entry.label)}</strong>${entry.created_at ? `<small>${escapeOrderText(formatOrderDate(entry.created_at))}</small>`:""}${entry.note ? `<p>${escapeOrderText(entry.note)}</p>`:""}</div></li>`).join("");
+      const tracking = order.tracking_number ? `<p class="order-tracking">Tracking: <strong>${escapeOrderText(order.courier_name || "Courier")}</strong> · ${escapeOrderText(order.tracking_number)}</p>` : "";
+      return `<article class="customer-order"><div class="customer-order-head"><div><small>ORDER</small><strong>#${escapeOrderText(order.order_number || order.id.slice(0,8))}</strong><small>${escapeOrderText(formatOrderDate(order.created_at))}</small></div><span class="order-status status-${escapeOrderText(status)}">${escapeOrderText(ORDER_LABELS[status] || status)}</span></div><div class="order-items"><ul>${items || "<li>Item details unavailable</li>"}</ul></div><div class="order-total"><span>Total · ${escapeOrderText(order.payment_status || "pending")} payment</span><strong>${money(Number(order.total_amount)||0)}</strong></div>${tracking}<ol class="order-timeline">${steps}</ol></article>`;
+    }).join("");
+  } catch (error) {
+    $("orders-message").textContent = "Unable to load orders: " + (error.message || "Please try again.");
+    $("customer-orders").innerHTML = "";
+  } finally {
+    $("orders-refresh").disabled = false;
+  }
+}
+$("orders-refresh").addEventListener("click",loadCustomerOrders);
 $("account-profile-form").addEventListener("submit", async event => {
   event.preventDefault();
   if (!supabaseClient) return;
@@ -371,7 +430,7 @@ if (supabaseClient) {
     $("auth-signed-in").hidden = !signedIn;
     $("auth-user-label").textContent = signedIn ? "Signed in as " + (session.user.email || "customer") : "";
     $("account-toggle").textContent = signedIn ? "MY ACCOUNT" : "ACCOUNT";
-    if (signedIn) loadAccountProfile();
+    if (signedIn) { loadAccountProfile(); loadCustomerOrders(); }
   });
 }
 setAuthMode("signin");
