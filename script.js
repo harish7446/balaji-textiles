@@ -174,18 +174,14 @@ function updateCouponSummary() {
   }
 }
 $("apply-coupon").addEventListener("click",() => {
-  const code = $("coupon-code").value.trim().toUpperCase();
-  if (code !== "FIRST100") {
-    couponApplied = false;
-    updateCouponSummary();
-    $("coupon-message").textContent = "Invalid coupon. Enter FIRST100 to apply the offer.";
-    $("coupon-message").classList.remove("coupon-success");
-    toast("Please enter a valid coupon code");
-    return;
-  }
-  couponApplied = true;
+  couponApplied = false;
   updateCouponSummary();
-  toast("FIRST100 coupon applied");
+  const code = $("coupon-code").value.trim().toUpperCase();
+  $("coupon-message").textContent = code === "FIRST100"
+    ? "FIRST100 is awaiting shop-owner approval. No discount is active yet."
+    : "Coupon not recognised. Check the code with the shop.";
+  $("coupon-message").classList.remove("coupon-success");
+  toast(code === "FIRST100" ? "Coupon pending owner approval" : "Please check the coupon code");
 });
 $("coupon-code").addEventListener("input",() => {
   if (couponApplied) {
@@ -247,3 +243,94 @@ document.querySelectorAll("[data-category], [data-nav-category]").forEach(link =
     renderProducts();
   });
 });
+
+
+// Customer authentication via Supabase Auth. No passwords are stored in this site.
+let authMode = "signin";
+function openAuth() {
+  closePanels();
+  $("checkout-modal").hidden = true;
+  $("auth-modal").hidden = false;
+  $("overlay").hidden = false;
+  refreshAuthState();
+}
+function closeAuth() {
+  $("auth-modal").hidden = true;
+  $("overlay").hidden = true;
+}
+function setAuthMessage(message, isError = false) {
+  $("auth-message").textContent = message;
+  $("auth-message").style.color = isError ? "#b42318" : "";
+}
+function setAuthMode(mode) {
+  authMode = mode;
+  $("auth-title").textContent = mode === "signup" ? "Create your account." : "Welcome back.";
+  $("auth-description").textContent = mode === "signup" ? "Join Balaji Textile & Readymades to make shopping easier." : "Sign in to access your customer account.";
+  $("auth-name-field").hidden = mode !== "signup";
+  $("auth-form").elements.full_name.required = mode === "signup";
+  $("auth-submit").textContent = mode === "signup" ? "CREATE ACCOUNT" : "SIGN IN";
+  $("auth-mode-toggle").textContent = mode === "signup" ? "ALREADY HAVE AN ACCOUNT? SIGN IN" : "CREATE A NEW ACCOUNT";
+  $("auth-form").elements.password.autocomplete = mode === "signup" ? "new-password" : "current-password";
+  setAuthMessage("Your password is handled by Supabase Auth, not stored in this website.");
+}
+async function refreshAuthState() {
+  if (!supabaseClient) {
+    $("auth-form").hidden = true;
+    $("auth-user-label").textContent = "Account service is temporarily unavailable.";
+    $("auth-signed-in").hidden = false;
+    return;
+  }
+  const {data:{session}} = await supabaseClient.auth.getSession();
+  $("auth-form").hidden = !!session;
+  $("auth-signed-in").hidden = !session;
+  $("auth-user-label").textContent = session ? "Signed in as " + (session.user.email || "customer") : "";
+  $("account-toggle").textContent = session ? "MY ACCOUNT" : "ACCOUNT";
+}
+$("account-toggle").addEventListener("click",openAuth);
+$("auth-close").addEventListener("click",closeAuth);
+$("auth-mode-toggle").addEventListener("click",() => setAuthMode(authMode === "signin" ? "signup" : "signin"));
+$("auth-form").addEventListener("submit",async event => {
+  event.preventDefault();
+  if (!supabaseClient) return setAuthMessage("Account service is unavailable. Please try again later.",true);
+  const form = new FormData(event.currentTarget);
+  const email = String(form.get("email") || "").trim();
+  const password = String(form.get("password") || "");
+  $("auth-submit").disabled = true;
+  try {
+    if (authMode === "signup") {
+      const fullName = String(form.get("full_name") || "").trim();
+      const {data,error} = await supabaseClient.auth.signUp({email,password,options:{data:{full_name:fullName}}});
+      if (error) throw error;
+      if (data.session) {
+        setAuthMessage("Account created and signed in.");
+        await refreshAuthState();
+      } else {
+        setAuthMessage("Account created. Check your email to confirm your address, then sign in.");
+      }
+    } else {
+      const {error} = await supabaseClient.auth.signInWithPassword({email,password});
+      if (error) throw error;
+      setAuthMessage("Signed in successfully.");
+      await refreshAuthState();
+    }
+  } catch (error) {
+    setAuthMessage(error.message || "Unable to complete account request.",true);
+  } finally {
+    $("auth-submit").disabled = false;
+  }
+});
+$("auth-signout").addEventListener("click",async () => {
+  if (!supabaseClient) return;
+  const {error} = await supabaseClient.auth.signOut();
+  if (error) return setAuthMessage(error.message,true);
+  setAuthMode("signin");
+  await refreshAuthState();
+  setAuthMessage("You have signed out.");
+});
+if (supabaseClient) {
+  supabaseClient.auth.onAuthStateChange((_event) => {
+    refreshAuthState();
+  });
+}
+setAuthMode("signin");
+refreshAuthState();
