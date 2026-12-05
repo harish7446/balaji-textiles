@@ -323,6 +323,7 @@ $("account-profile-form").addEventListener("submit", async event => {
   }
 });
 $("account-toggle").addEventListener("click",openAuth);
+$("dock-account").addEventListener("click",openAuth);
 $("auth-close").addEventListener("click",closeAuth);
 $("auth-mode-toggle").addEventListener("click",() => setAuthMode(authMode === "signin" ? "signup" : "signin"));
 $("auth-form").addEventListener("submit",async event => {
