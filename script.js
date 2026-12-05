@@ -137,7 +137,7 @@ $("bag-toggle").addEventListener("click",() => openPanel("bag-panel"));
 $("wishlist-toggle").addEventListener("click",() => { renderWishlist(); openPanel("wishlist-panel"); });
 if ($("dock-bag")) $("dock-bag").addEventListener("click",() => openPanel("bag-panel"));
 if ($("dock-wishlist")) $("dock-wishlist").addEventListener("click",() => { renderWishlist(); openPanel("wishlist-panel"); });
-$("overlay").addEventListener("click",() => { closePanels(); closeProduct(); if (!$("checkout-modal").hidden) closeCheckout(); });
+$("overlay").addEventListener("click",() => { closePanels(); closeProduct(); if (!$("checkout-modal").hidden) closeCheckout(); if ($("auth-modal") && !$("auth-modal").hidden) closeAuth(); });
 $("product-detail-close").addEventListener("click",closeProduct);
 document.querySelectorAll("[data-close]").forEach(button => button.addEventListener("click",closePanels));
 $("menu-toggle").addEventListener("click",() => {
@@ -328,8 +328,12 @@ $("auth-signout").addEventListener("click",async () => {
   setAuthMessage("You have signed out.");
 });
 if (supabaseClient) {
-  supabaseClient.auth.onAuthStateChange((_event) => {
-    refreshAuthState();
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
+    const signedIn = !!session;
+    $("auth-form").hidden = signedIn;
+    $("auth-signed-in").hidden = !signedIn;
+    $("auth-user-label").textContent = signedIn ? "Signed in as " + (session.user.email || "customer") : "";
+    $("account-toggle").textContent = signedIn ? "MY ACCOUNT" : "ACCOUNT";
   });
 }
 setAuthMode("signin");
