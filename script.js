@@ -20,18 +20,42 @@ async function loadStoreProducts() {
   } catch (e) { console.error("Supabase catalogue load failed:", e.message); }
 }
 const products = [
-  {id:1,name:"Relaxed Cotton Shirt",category:"Men",price:799,tag:"NEW",image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80"},
-  {id:2,name:"Everyday Essential Tee",category:"Men",price:499,tag:"BESTSELLER",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"},
-  {id:3,name:"Classic Denim",category:"Men",price:999,tag:"",image:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80"},
-  {id:4,name:"Modern Casual Look",category:"Men",price:899,tag:"NEW",image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80"},
-  {id:5,name:"Floral Day Dress",category:"Women",price:1099,tag:"NEW",image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80"},
-  {id:6,name:"Weekend Style",category:"Women",price:899,tag:"",image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80"},
-  {id:7,name:"Little Explorer Outfit",category:"Kids",price:599,tag:"",image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80"},
-  {id:8,name:"Soft Home Cushion",category:"Home",price:399,tag:"",image:"https://images.unsplash.com/photo-1631679706909-1844bbd07221?auto=format&fit=crop&w=700&q=80"},
-  {id:9,name:"Classic Cotton Saree",category:"Women",subcategory:"Sarees",price:899,tag:"NEW",image:"https://cdn.pixabay.com/photo/2015/04/22/15/08/saree-734918_1280.jpg"},
-  {id:10,name:"Traditional Printed Saree",category:"Women",subcategory:"Sarees",price:1099,tag:"",image:"https://cdn.pixabay.com/photo/2015/04/22/15/08/saree-734918_1280.jpg"},
-  {id:11,name:"Madurai Sungudi Cotton Saree",category:"Women",subcategory:"Sungudi Cotton",price:799,tag:"TRADITIONAL",image:"https://cdn.pixabay.com/photo/2015/04/22/15/08/saree-734918_1280.jpg"},
-  {id:12,name:"Sungudi Cotton Zari Border Saree",category:"Women",subcategory:"Sungudi Cotton",price:999,tag:"",image:"https://cdn.pixabay.com/photo/2015/04/22/15/08/saree-734918_1280.jpg"}
+  // Preview catalogue: proposed Villupuram-friendly prices, not confirmed shop stock.
+  {id:101,name:"Essential Cotton T-Shirt",category:"Men",subcategory:"Daily Wear",style:"Basic",price:149,tag:"BUDGET PICK",image:"https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=700&q=80"},
+  {id:102,name:"Printed Casual T-Shirt",category:"Men",subcategory:"Daily Wear",style:"Printed",price:199,tag:"DAILY WEAR",image:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=700&q=80"},
+  {id:103,name:"Oversized Streetwear Tee",category:"Men",subcategory:"Trending",style:"Oversized",price:249,tag:"TRENDING",image:"https://images.unsplash.com/photo-1523398002811-999ca8dec234?auto=format&fit=crop&w=700&q=80"},
+  {id:104,name:"Premium Graphic Oversized Tee",category:"Men",subcategory:"Trending",style:"Oversized",price:349,tag:"TRENDING",image:"https://images.unsplash.com/photo-155-shirt?auto=format&fit=crop&w=700&q=80"},
+  {id:105,name:"Everyday Casual Shirt",category:"Men",subcategory:"Daily Wear",style:"Casual",price:299,tag:"DAILY WEAR",image:"https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=700&q=80"},
+  {id:106,name:"Korean Style Casual Shirt",category:"Men",subcategory:"Trending",style:"Korean Fit",price:349,tag:"TRENDING",image:"https://images.unsplash.com/photo-1603252109303-2751441dd157?auto=format&fit=crop&w=700&q=80"},
+  {id:107,name:"Smart Formal Shirt",category:"Men",subcategory:"Formal",style:"Formal",price:399,tag:"WORK WEAR",image:"https://images.unsplash.com/photo-1598033129183-c4f50c736f10?auto=format&fit=crop&w=700&q=80"},
+  {id:108,name:"Relaxed Baggy Jeans",category:"Men",subcategory:"Trending",style:"Baggy",price:599,tag:"TRENDING",image:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80"},
+  {id:109,name:"Mom Fit Denim",category:"Men",subcategory:"Trending",style:"Mom Fit",price:599,tag:"TRENDING",image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80"},
+  {id:110,name:"Straight Fit Jeans",category:"Men",subcategory:"Daily Wear",style:"Straight Fit",price:549,tag:"DAILY WEAR",image:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80"},
+  {id:111,name:"Everyday Cargo Pants",category:"Men",subcategory:"Trending",style:"Cargo",price:599,tag:"TRENDING",image:"https://images.unsplash.com/photo-1517438476312-10d79c077509?auto=format&fit=crop&w=700&q=80"},
+  {id:112,name:"Korean Fit Trousers",category:"Men",subcategory:"Trending",style:"Korean Fit",price:499,tag:"TRENDING",image:"https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=700&q=80"},
+  {id:113,name:"Women's Everyday Top",category:"Women",subcategory:"Daily Wear",style:"Casual",price:149,tag:"BUDGET PICK",image:"https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=700&q=80"},
+  {id:114,name:"Printed Casual Top",category:"Women",subcategory:"Daily Wear",style:"Printed",price:199,tag:"DAILY WEAR",image:"https://images.unsplash.com/photo-1551163943-3f6a855d1153?auto=format&fit=crop&w=700&q=80"},
+  {id:115,name:"Women's Crop Top",category:"Women",subcategory:"Trending",style:"Crop Top",price:149,tag:"TRENDING",image:"https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=700&q=80"},
+  {id:116,name:"Oversized Women's Tee",category:"Women",subcategory:"Trending",style:"Oversized",price:249,tag:"TRENDING",image:"https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=700&q=80"},
+  {id:117,name:"Wide Leg Jeans",category:"Women",subcategory:"Trending",style:"Wide Leg",price:599,tag:"TRENDING",image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=700&q=80"},
+  {id:118,name:"Mom Fit Women's Jeans",category:"Women",subcategory:"Trending",style:"Mom Fit",price:599,tag:"TRENDING",image:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=700&q=80"},
+  {id:119,name:"Women's Casual Kurti",category:"Women",subcategory:"Daily Wear",style:"Kurti",price:249,tag:"DAILY WEAR",image:"https://images.unsplash.com/photo-1583391733956-6c78276477e3?auto=format&fit=crop&w=700&q=80"},
+  {id:120,name:"Everyday Designer Kurti",category:"Women",subcategory:"Daily Wear",style:"Kurti",price:399,tag:"DAILY WEAR",image:"https://images.unsplash.com/photo-1610030469983-98e550d6193c?auto=format&fit=crop&w=700&q=80"},
+  {id:121,name:"Women's Co-ord Set",category:"Women",subcategory:"Trending",style:"Co-ord",price:599,tag:"TRENDING",image:"https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?auto=format&fit=crop&w=700&q=80"},
+  {id:122,name:"Casual Day Dress",category:"Women",subcategory:"Daily Wear",style:"Dress",price:399,tag:"DAILY WEAR",image:"https://images.unsplash.com/photo-1539008835657-9e8e9680c956?auto=format&fit=crop&w=700&q=80"},
+  {id:123,name:"Women's Leggings",category:"Women",subcategory:"Daily Wear",style:"Leggings",price:149,tag:"BUDGET PICK",image:"https://images.unsplash.com/photo-1506629905607-d9c297d6b2c8?auto=format&fit=crop&w=700&q=80"},
+  {id:124,name:"Boys Basic T-Shirt",category:"Kids",subcategory:"Boys",style:"T-Shirt",price:99,tag:"BUDGET PICK",image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80"},
+  {id:125,name:"Boys Printed T-Shirt",category:"Kids",subcategory:"Boys",style:"T-Shirt",price:149,tag:"DAILY WEAR",image:"https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=700&q=80"},
+  {id:126,name:"Boys Casual Shirt",category:"Kids",subcategory:"Boys",style:"Shirt",price:199,tag:"DAILY WEAR",image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80"},
+  {id:127,name:"Boys Denim Jeans",category:"Kids",subcategory:"Boys",style:"Jeans",price:299,tag:"DAILY WEAR",image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80"},
+  {id:128,name:"Girls Casual Top",category:"Kids",subcategory:"Girls",style:"Top",price:149,tag:"DAILY WEAR",image:"https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=700&q=80"},
+  {id:129,name:"Girls Everyday Frock",category:"Kids",subcategory:"Girls",style:"Frock",price:199,tag:"BUDGET PICK",image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80"},
+  {id:130,name:"Kids Matching Set",category:"Kids",subcategory:"Trending",style:"Co-ord",price:299,tag:"TRENDING",image:"https://images.unsplash.com/photo-1503919005314-30d93d07d823?auto=format&fit=crop&w=700&q=80"},
+  {id:131,name:"Kids Nightwear Set",category:"Kids",subcategory:"Daily Wear",style:"Nightwear",price:199,tag:"DAILY WEAR",image:"https://images.unsplash.com/photo-1519238263530-99bdd11df2ea?auto=format&fit=crop&w=700&q=80"},
+  {id:132,name:"Daily Wear Printed Saree",category:"Women",subcategory:"Sarees",style:"Printed Saree",price:399,tag:"DAILY WEAR",image:"https://cdn.pixabay.com/photo/2015/04/22/15/08/saree-734918_1280.jpg"},
+  {id:133,name:"Cotton Daily Wear Saree",category:"Women",subcategory:"Sarees",style:"Cotton Saree",price:499,tag:"DAILY WEAR",image:"https://cdn.pixabay.com/photo/2015/04/22/15/08/saree-734918_1280.jpg"},
+  {id:134,name:"Sungudi Cotton Saree",category:"Women",subcategory:"Sungudi Cotton",style:"Sungudi",price:599,tag:"TRADITIONAL",image:"https://cdn.pixabay.com/photo/2015/04/22/15/08/saree-734918_1280.jpg"},
+  {id:135,name:"Fancy Occasion Saree",category:"Women",subcategory:"Sarees",style:"Fancy Saree",price:699,tag:"SPECIAL PICK",image:"https://cdn.pixabay.com/photo/2015/04/22/15/08/saree-734918_1280.jpg"}
 ];
 let activeFilter = "All";
 let searchTerm = "";
@@ -42,11 +66,11 @@ const money = value => "₹" + value.toLocaleString("en-IN");
 const $ = id => document.getElementById(id);
 
 function renderProducts() {
-  let visible = products.filter(p => (activeFilter === "All" || p.category === activeFilter || p.subcategory === activeFilter) && (p.name + " " + p.category + " " + (p.subcategory || "")).toLowerCase().includes(searchTerm.toLowerCase()));
+  let visible = products.filter(p => (activeFilter === "All" || p.category === activeFilter || p.subcategory === activeFilter) && (p.name + " " + p.category + " " + (p.subcategory || "") + " " + (p.style || "")).toLowerCase().includes(searchTerm.toLowerCase()));
   const sort = $("sort-select").value;
   if (sort === "low") visible.sort((a,b) => a.price-b.price);
   if (sort === "high") visible.sort((a,b) => b.price-a.price);
-  $("results-note").textContent = catalogueSource === "supabase" ? (searchTerm ? visible.length + " matching shop products" : "Showing " + visible.length + " products from Balaji Textile") : (searchTerm ? visible.length + " matching sample products" : "Showing " + visible.length + " sample products for preview");
+  $("results-note").textContent = catalogueSource === "supabase" ? (searchTerm ? visible.length + " matching shop products" : "Showing " + visible.length + " products from Balaji Textile") : (searchTerm ? visible.length + " matching catalogue preview items" : "Showing " + visible.length + " catalogue preview items · sample prices, stock not confirmed");
   $("product-grid").innerHTML = visible.length ? visible.map(p => `
     <article class="product-card">
       <div class="product-image-wrap">
@@ -60,9 +84,9 @@ function renderProducts() {
 function openProduct(id) {
   const p = products.find(item => item.id === id);
   if (!p) return;
-  const hasSize = ["Men", "Women", "Kids"].includes(p.category) && !p.subcategory;
+  const hasSize = ["Men", "Women", "Kids"].includes(p.category);
   const choiceLabel = hasSize ? "Choose size" : (p.subcategory ? "Choose style" : "Choose option");
-  const choiceOptions = hasSize ? ["S", "M", "L", "XL", "XXL"].map(size => `<option value="${size}">${size}</option>`).join("") : (p.subcategory ? "<option>Classic</option><option>Printed</option><option>Border design</option>" : "<option>Standard</option><option>Option 2</option><option>Option 3</option>");
+  const choiceOptions = hasSize ? (p.category === "Kids" ? ["1-2Y","3-4Y","5-6Y","7-8Y","9-10Y","11-12Y"] : ["S","M","L","XL","XXL"]).map(size => `<option value="${size}">${size}</option>`).join("") : (p.subcategory ? "<option>Classic</option><option>Printed</option><option>Border design</option>" : "<option>Standard</option>");
   $("product-detail-content").innerHTML = `
     <img class="detail-image" src="${p.image}" alt="${p.name}">
     <div class="detail-copy">
